@@ -71,7 +71,7 @@ function getGameImageUrl(game) {
       return null;
     }
 
-    return `https://free-games-notifier-api.martinponce.com.ar/api/image?url=${encodeURIComponent(imageUrl.href)}`;
+    return `/api/image?url=${encodeURIComponent(imageUrl.href)}`;
   } catch {
     return null;
   }
