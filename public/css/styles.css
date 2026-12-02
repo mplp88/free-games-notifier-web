@@ -700,3 +700,148 @@ footer {
   border-radius: 8px;
   padding: 9px 11px;
 }
+
+/* Embed widget CTA */
+
+.embed-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 42px;
+}
+
+.embed-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.embed-button:hover {
+  background: var(--surface-hover);
+  border-color: rgba(96, 165, 250, 0.45);
+  transform: translateY(-2px);
+}
+
+.embed-button i {
+  color: #93c5fd;
+}
+
+/* Embed modal */
+
+.embed-modal {
+  width: min(600px, calc(100% - 32px));
+  max-width: 600px;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--bg-secondary);
+  color: var(--text);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+}
+
+.embed-modal::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(5px);
+}
+
+.embed-modal-content {
+  position: relative;
+  padding: 36px;
+}
+
+.embed-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.embed-close:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.embed-modal-content h2 {
+  margin-bottom: 12px;
+  padding-right: 20px;
+  font-size: 1.7rem;
+  line-height: 1.3;
+}
+
+.embed-modal-content > p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.embed-code-container {
+  margin-top: 24px;
+}
+
+.embed-code-container textarea {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  background: var(--bg);
+  color: #93c5fd;
+  font-family: monospace;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.embed-code-container textarea:focus {
+  border-color: var(--primary);
+}
+
+.embed-copy-button {
+  width: 100%;
+  margin-top: 16px;
+  border: none;
+  cursor: pointer;
+}
+
+.embed-copy-status {
+  min-height: 22px;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--cyan);
+}
+
+@media (max-width: 500px) {
+  .embed-modal-content {
+    padding: 28px 20px;
+  }
+
+  .embed-modal-content h2 {
+    font-size: 1.4rem;
+  }
+}

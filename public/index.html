@@ -200,6 +200,17 @@
           <!-- Future API: GET /api/games/current -->
           <div id="games-status" class="games-status" aria-live="polite"></div>
           <div id="games-grid" class="games-grid"></div>
+          <div class="embed-cta">
+            <button type="button" class="embed-button" id="open-embed-modal">
+              <i class="fa-solid fa-code" aria-hidden="true"></i>
+              <span
+                data-en="Want this widget on your website?"
+                data-es="¿Querés tener este componente en tu página?"
+              >
+                Want this widget on your website?
+              </span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -410,6 +421,65 @@
           </div>
         </div>
       </section>
+      <dialog id="embed-modal" class="embed-modal">
+        <div class="embed-modal-content">
+          <button
+            type="button"
+            class="embed-close"
+            id="close-embed-modal"
+            aria-label="Close"
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+
+          <span
+            class="section-label"
+            data-en="Share the widget"
+            data-es="Compartí el componente"
+          >
+            Share the widget
+          </span>
+
+          <h2
+            data-en="Free Games Notifier on your website"
+            data-es="Free Games Notifier en tu página"
+          >
+            Free Games Notifier on your website
+          </h2>
+
+          <p
+            data-en="Copy this HTML code and paste it into your website to display the latest free games."
+            data-es="Copiá este código HTML y pegalo en tu página para mostrar los últimos juegos gratis."
+          >
+            Copy this HTML code and paste it into your website to display the
+            latest free games.
+          </p>
+
+          <div class="embed-code-container">
+            <textarea
+              id="embed-code"
+              readonly
+              spellcheck="false"
+              aria-label="Embed HTML code"
+            ></textarea>
+          </div>
+
+          <button
+            type="button"
+            class="button button-primary embed-copy-button"
+            id="copy-embed-code"
+          >
+            <i class="fa-solid fa-copy" aria-hidden="true"></i>
+            <span data-en="Copy code" data-es="Copiar código"> Copy code </span>
+          </button>
+
+          <p
+            id="embed-copy-status"
+            class="embed-copy-status"
+            aria-live="polite"
+          ></p>
+        </div>
+      </dialog>
     </main>
 
     <!-- Footer -->
