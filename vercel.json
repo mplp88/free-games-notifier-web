@@ -12,6 +12,10 @@
     {
       "source": "/privacy",
       "destination": "/privacy.html"
+    },
+    {
+      "source": "/embed/free-games",
+      "destination": "/embed/free-games.html"
     }
   ]
 }

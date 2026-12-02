@@ -71,7 +71,7 @@ function getGameImageUrl(game) {
       return null;
     }
 
-    return `/api/image?url=${encodeURIComponent(imageUrl.href)}`;
+    return `https://free-games-notifier-api.martinponce.com.ar/api/image?url=${encodeURIComponent(imageUrl.href)}`;
   } catch {
     return null;
   }
@@ -351,6 +351,63 @@ function updateAllGameExpirations() {
     updateGameExpiration(element, element.dataset.endDate);
   });
 }
+
+const embedModal = document.getElementById('embed-modal');
+const openEmbedModalButton = document.getElementById('open-embed-modal');
+const closeEmbedModalButton = document.getElementById('close-embed-modal');
+const embedCode = document.getElementById('embed-code');
+const copyEmbedCodeButton = document.getElementById('copy-embed-code');
+const embedCopyStatus = document.getElementById('embed-copy-status');
+
+const EMBED_URL =
+  'https://free-games-notifier.martinponce.com.ar/embed/free-games';
+
+function getEmbedCode() {
+  return `<iframe
+  src="${EMBED_URL}"
+  width="100%"
+  height="520"
+  style="border: none; border-radius: 12px;"
+  title="Free Games Notifier - Free Games"
+  loading="lazy"
+></iframe>`;
+}
+
+openEmbedModalButton.addEventListener('click', () => {
+  embedCode.value = getEmbedCode();
+  embedCopyStatus.textContent = '';
+  embedModal.showModal();
+});
+
+closeEmbedModalButton.addEventListener('click', () => {
+  embedModal.close();
+});
+
+embedModal.addEventListener('click', (event) => {
+  if (event.target === embedModal) {
+    embedModal.close();
+  }
+});
+
+copyEmbedCodeButton.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(embedCode.value);
+
+    embedCopyStatus.textContent =
+      currentLanguage === 'en'
+        ? 'Code copied to clipboard!'
+        : '¡Código copiado al portapapeles!';
+  } catch (error) {
+    console.error('Unable to copy embed code:', error);
+
+    embedCode.select();
+
+    embedCopyStatus.textContent =
+      currentLanguage === 'en'
+        ? 'Select and copy the code manually.'
+        : 'Seleccioná y copiá el código manualmente.';
+  }
+});
 
 document.getElementById('current-year').textContent = new Date().getFullYear();
 loadGames();
