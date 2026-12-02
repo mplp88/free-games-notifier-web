@@ -17,14 +17,18 @@ function setLanguage(language) {
     element.textContent = element.dataset[language];
   });
 
-  languageToggle.textContent = language === 'en' ? 'ES' : 'EN';
+  const toggleText = language === 'en' ? 'ES' : 'EN';
 
-  languageToggle.setAttribute(
-    'aria-label',
+  languageToggle.textContent = toggleText;
+  embedLanguageToggle.textContent = toggleText;
+
+  const ariaLabel =
     language === 'en'
       ? 'Cambiar idioma a español'
-      : 'Switch language to English',
-  );
+      : 'Switch language to English';
+
+  languageToggle.setAttribute('aria-label', ariaLabel);
+  embedLanguageToggle.setAttribute('aria-label', ariaLabel);
 
   document.title =
     language === 'en'
@@ -35,6 +39,10 @@ function setLanguage(language) {
 }
 
 languageToggle.addEventListener('click', () => {
+  setLanguage(currentLanguage === 'en' ? 'es' : 'en');
+});
+
+embedLanguageToggle.addEventListener('click', () => {
   setLanguage(currentLanguage === 'en' ? 'es' : 'en');
 });
 
@@ -358,13 +366,17 @@ const closeEmbedModalButton = document.getElementById('close-embed-modal');
 const embedCode = document.getElementById('embed-code');
 const copyEmbedCodeButton = document.getElementById('copy-embed-code');
 const embedCopyStatus = document.getElementById('embed-copy-status');
+const embedLanguageToggle = document.getElementById('embed-language-toggle');
 
 const EMBED_URL =
   'https://free-games-notifier.martinponce.com.ar/embed/free-games';
 
 function getEmbedCode() {
+  const languageParam = currentLanguage === 'es' ? '?lang=es' : '';
+  const widgetUrl = `${EMBED_URL}${languageParam}`;
+
   return `<iframe
-  src="${EMBED_URL}"
+  src="${widgetUrl}"
   width="100%"
   height="520"
   style="border: none; border-radius: 12px;"
