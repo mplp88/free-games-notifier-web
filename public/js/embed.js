@@ -82,7 +82,11 @@ function getGameImageUrl(game) {
   try {
     const imageUrl = new URL(game.imageUrl);
 
-    return imageUrl.protocol === 'https:' ? imageUrl.href : null;
+    if (imageUrl.protocol !== 'https:') {
+      return null;
+    }
+
+    return `/api/image?url=${encodeURIComponent(imageUrl.href)}`;
   } catch {
     return null;
   }
