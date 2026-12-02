@@ -36,6 +36,7 @@ function setLanguage(language) {
       ? 'Free Games Notifier | Never miss a free game'
       : 'Free Games Notifier | No te pierdas ningún juego gratis';
 
+  embedCode.value = getEmbedCode();
   renderGames();
 }
 
