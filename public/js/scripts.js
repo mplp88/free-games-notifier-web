@@ -4,6 +4,7 @@ const API_URL =
 const languageToggle = document.getElementById('language-toggle');
 const gamesGrid = document.getElementById('games-grid');
 const gamesStatus = document.getElementById('games-status');
+const embedLanguageToggle = document.getElementById('embed-language-toggle');
 
 let currentLanguage = 'en';
 let currentGames = [];
@@ -366,7 +367,6 @@ const closeEmbedModalButton = document.getElementById('close-embed-modal');
 const embedCode = document.getElementById('embed-code');
 const copyEmbedCodeButton = document.getElementById('copy-embed-code');
 const embedCopyStatus = document.getElementById('embed-copy-status');
-const embedLanguageToggle = document.getElementById('embed-language-toggle');
 
 const EMBED_URL =
   'https://free-games-notifier.martinponce.com.ar/embed/free-games';
