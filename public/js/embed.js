@@ -134,9 +134,7 @@ function createGameCard(game) {
 
   const expiration = document.createElement('div');
   expiration.className = 'game-expiration';
-
-  const expirationText = document.createElement('span');
-  expirationText.dataset.endDate = game.endDate || '';
+  expiration.dataset.endDate = game.endDate || '';
 
   expiration.appendChild(expirationText);
 
@@ -175,7 +173,7 @@ function createGameCard(game) {
 
   card.append(imageContainer, content);
 
-  updateGameExpiration(expirationText, game.endDate);
+  updateGameExpiration(expiration, game.endDate);
 
   return card;
 }
@@ -277,21 +275,20 @@ function updateAllGameExpirations() {
   const now = Date.now();
 
   const activeGames = currentGames.filter((game) => {
-    if (!game.endDate) {
-      return true;
-    }
+    if (!game.endDate) return true;
 
     const endDate = new Date(game.endDate).getTime();
 
-    return Number.isNaN(endDate) || endDate > now;
+    return !Number.isNaN(endDate) && endDate > now;
   });
 
+  // Si venció algún juego, actualizamos el estado y renderizamos.
   if (activeGames.length !== currentGames.length) {
     currentGames = activeGames;
     renderGames();
-    return;
   }
 
+  // Actualizamos las fechas de expiración de las tarjetas restantes.
   document.querySelectorAll('.game-expiration').forEach((element) => {
     updateGameExpiration(element, element.dataset.endDate);
   });

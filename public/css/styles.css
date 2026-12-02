@@ -845,3 +845,16 @@ footer {
     font-size: 1.4rem;
   }
 }
+
+.embed-modal-actions {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.embed-modal-actions .embed-close {
+  position: static;
+}
