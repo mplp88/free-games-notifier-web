@@ -136,7 +136,7 @@ function createGameCard(game) {
   expiration.className = 'game-expiration';
   expiration.dataset.endDate = game.endDate || '';
 
-  expiration.appendChild(expirationText);
+  expiration.appendChild(expiration);
 
   let gameUrl;
 
