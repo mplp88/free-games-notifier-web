@@ -110,6 +110,23 @@ function getGameDate(date) {
   }).format(parsedDate);
 }
 
+let toastTimeout;
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  const toastMessage = document.getElementById('toast-message');
+
+  toastMessage.textContent = message;
+
+  toast.classList.add('show');
+
+  clearTimeout(toastTimeout);
+
+  toastTimeout = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2000);
+}
+
 function createGameCard(game) {
   const card = document.createElement('article');
   card.className = 'game-card';
@@ -218,23 +235,15 @@ function createGameCard(game) {
     try {
       await navigator.clipboard.writeText(shareUrl.href);
 
-      shareLink.title =
-        currentLanguage === 'en' ? 'Link copied!' : '¡Link copiado!';
-
-      shareIcon.className = 'fa-solid fa-check';
-
-      setTimeout(() => {
-        shareIcon.className = 'fa-solid fa-share-nodes';
-        shareLink.title =
-          currentLanguage === 'en' ? 'Share game' : 'Compartir juego';
-      }, 2000);
+      showToast(currentLanguage === 'en' ? 'Link copied!' : '¡Link copiado!');
     } catch (error) {
       console.error('Unable to copy game link:', error);
 
-      shareLink.title =
+      showToast(
         currentLanguage === 'en'
           ? 'Unable to copy link'
-          : 'No se pudo copiar el enlace';
+          : 'No se pudo copiar el enlace',
+      );
     }
   });
 
