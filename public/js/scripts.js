@@ -113,8 +113,8 @@ function getGameDate(date) {
 function createGameCard(game) {
   const card = document.createElement('article');
   card.className = 'game-card';
-  card.dataset.gameId = game.id;
   card.id = `game-${game.id}`;
+  card.dataset.gameId = game.id;
 
   const imageContainer = document.createElement('div');
   imageContainer.className = 'game-image-container';
@@ -159,6 +159,9 @@ function createGameCard(game) {
 
   content.append(title, expiration);
 
+  const actions = document.createElement('div');
+  actions.className = 'game-actions';
+
   let gameUrl;
 
   try {
@@ -183,31 +186,33 @@ function createGameCard(game) {
     linkText.textContent =
       currentLanguage === 'en' ? 'Get game' : 'Obtener juego';
 
-    const shareLink = document.createElement('a');
-
-    shareLink.className = 'game-button game-share-button';
-    shareLink.href = `#${card.id}`;
-    shareLink.setAttribute(
-      'aria-label',
-      currentLanguage === 'en' ? 'Share game' : 'Compartir juego',
-    );
-    shareLink.title =
-      currentLanguage === 'en' ? 'Share game' : 'Compartir juego';
-
-    const shareIcon = document.createElement('i');
-    shareIcon.className = 'fa-solid fa-share-nodes';
-    shareIcon.setAttribute('aria-hidden', 'true');
-
-    shareLink.appendChild(shareIcon);
-    content.appendChild(shareLink);
-
     const icon = document.createElement('i');
     icon.className = 'fa-solid fa-arrow-up-right-from-square';
     icon.setAttribute('aria-hidden', 'true');
 
     link.append(linkText, icon);
-    content.appendChild(link);
+    actions.appendChild(link);
   }
+
+  const shareLink = document.createElement('a');
+
+  shareLink.className = 'game-share-button';
+  shareLink.href = `#${card.id}`;
+  shareLink.title = currentLanguage === 'en' ? 'Share game' : 'Compartir juego';
+
+  shareLink.setAttribute(
+    'aria-label',
+    currentLanguage === 'en' ? 'Share game' : 'Compartir juego',
+  );
+
+  const shareIcon = document.createElement('i');
+  shareIcon.className = 'fa-solid fa-share-nodes';
+  shareIcon.setAttribute('aria-hidden', 'true');
+
+  shareLink.appendChild(shareIcon);
+  actions.appendChild(shareLink);
+
+  content.appendChild(actions);
 
   card.append(imageContainer, content);
 
@@ -250,10 +255,17 @@ function renderGames() {
 
   gamesGrid.appendChild(fragment);
 
+  // Navigate to the selected game when opening a direct link.
   if (window.location.hash) {
-    const target = document.getElementById(
-      decodeURIComponent(window.location.hash.slice(1)),
-    );
+    let targetId;
+
+    try {
+      targetId = decodeURIComponent(window.location.hash.slice(1));
+    } catch {
+      return;
+    }
+
+    const target = document.getElementById(targetId);
 
     target?.scrollIntoView({
       behavior: 'smooth',
