@@ -114,6 +114,7 @@ function createGameCard(game) {
   const card = document.createElement('article');
   card.className = 'game-card';
   card.dataset.gameId = game.id;
+  card.id = `game-${game.id}`;
 
   const imageContainer = document.createElement('div');
   imageContainer.className = 'game-image-container';
@@ -182,6 +183,24 @@ function createGameCard(game) {
     linkText.textContent =
       currentLanguage === 'en' ? 'Get game' : 'Obtener juego';
 
+    const shareLink = document.createElement('a');
+
+    shareLink.className = 'game-button game-share-button';
+    shareLink.href = `#${card.id}`;
+    shareLink.setAttribute(
+      'aria-label',
+      currentLanguage === 'en' ? 'Share game' : 'Compartir juego',
+    );
+    shareLink.title =
+      currentLanguage === 'en' ? 'Share game' : 'Compartir juego';
+
+    const shareIcon = document.createElement('i');
+    shareIcon.className = 'fa-solid fa-share-nodes';
+    shareIcon.setAttribute('aria-hidden', 'true');
+
+    shareLink.appendChild(shareIcon);
+    content.appendChild(shareLink);
+
     const icon = document.createElement('i');
     icon.className = 'fa-solid fa-arrow-up-right-from-square';
     icon.setAttribute('aria-hidden', 'true');
@@ -230,6 +249,17 @@ function renderGames() {
   });
 
   gamesGrid.appendChild(fragment);
+
+  if (window.location.hash) {
+    const target = document.getElementById(
+      decodeURIComponent(window.location.hash.slice(1)),
+    );
+
+    target?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center',
+    });
+  }
 }
 
 async function loadGames() {
