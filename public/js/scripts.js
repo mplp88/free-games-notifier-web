@@ -194,10 +194,10 @@ function createGameCard(game) {
     actions.appendChild(link);
   }
 
-  const shareLink = document.createElement('a');
+  const shareLink = document.createElement('button');
 
+  shareLink.type = 'button';
   shareLink.className = 'game-share-button';
-  shareLink.href = `#${card.id}`;
   shareLink.title = currentLanguage === 'en' ? 'Share game' : 'Compartir juego';
 
   shareLink.setAttribute(
@@ -210,6 +210,34 @@ function createGameCard(game) {
   shareIcon.setAttribute('aria-hidden', 'true');
 
   shareLink.appendChild(shareIcon);
+
+  shareLink.addEventListener('click', async () => {
+    const shareUrl = new URL(window.location.href);
+    shareUrl.hash = card.id;
+
+    try {
+      await navigator.clipboard.writeText(shareUrl.href);
+
+      shareLink.title =
+        currentLanguage === 'en' ? 'Link copied!' : '¡Link copiado!';
+
+      shareIcon.className = 'fa-solid fa-check';
+
+      setTimeout(() => {
+        shareIcon.className = 'fa-solid fa-share-nodes';
+        shareLink.title =
+          currentLanguage === 'en' ? 'Share game' : 'Compartir juego';
+      }, 2000);
+    } catch (error) {
+      console.error('Unable to copy game link:', error);
+
+      shareLink.title =
+        currentLanguage === 'en'
+          ? 'Unable to copy link'
+          : 'No se pudo copiar el enlace';
+    }
+  });
+
   actions.appendChild(shareLink);
 
   content.appendChild(actions);
