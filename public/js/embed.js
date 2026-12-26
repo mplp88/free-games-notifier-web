@@ -17,6 +17,10 @@ const currentLanguage =
 
 let currentGames = [];
 
+// --------------------------------------------------
+// Translations
+// --------------------------------------------------
+
 function translate(en, es) {
   return currentLanguage === 'en' ? en : es;
 }
@@ -30,6 +34,10 @@ function setLanguage() {
 
   document.title = 'Free Games Notifier';
 }
+
+// --------------------------------------------------
+// Status
+// --------------------------------------------------
 
 function setGamesStatus(message, isError = false, showRetry = false) {
   gamesStatus.replaceChildren();
@@ -50,6 +58,10 @@ function setGamesStatus(message, isError = false, showRetry = false) {
     gamesStatus.appendChild(button);
   }
 }
+
+// --------------------------------------------------
+// Date and image helpers
+// --------------------------------------------------
 
 function getGameDate(date) {
   if (!date) {
@@ -92,10 +104,15 @@ function getGameImageUrl(game) {
   }
 }
 
+// --------------------------------------------------
+// Game card
+// --------------------------------------------------
+
 function createGameCard(game) {
   const card = document.createElement('article');
   card.className = 'game-card';
 
+  // Image
   const imageContainer = document.createElement('div');
   imageContainer.className = 'game-image-container';
 
@@ -117,25 +134,60 @@ function createGameCard(game) {
     imageContainer.appendChild(image);
   }
 
+  // Platform badge
+  const platform = document.createElement('span');
+  platform.className = 'game-platform';
+  platform.textContent = game.source;
+
+  imageContainer.appendChild(platform);
+
+  // DLC badge
+  if (game.isDlc) {
+    const dlcBadge = document.createElement('span');
+
+    dlcBadge.className = 'game-dlc-badge';
+    dlcBadge.textContent = 'DLC';
+
+    imageContainer.appendChild(dlcBadge);
+  }
+
+  // Content
   const content = document.createElement('div');
   content.className = 'game-content';
 
   const information = document.createElement('div');
 
-  const platform = document.createElement('span');
-  platform.className = 'game-platform';
-  platform.textContent = game.source;
-
+  // Game title
   const title = document.createElement('h2');
   title.className = 'game-title';
   title.textContent = game.title;
 
-  information.append(platform, title);
+  // Base game reference (DLC only)
+  if (game.isDlc && game.baseGame && game.baseGameId) {
+    const baseGame = document.createElement('p');
+    baseGame.className = 'game-base-title';
 
+    const label = document.createElement('span');
+    label.textContent = translate('DLC for: ', 'DLC para: ');
+
+    const link = document.createElement('a');
+    link.href = `https://store.steampowered.com/app/${encodeURIComponent(game.baseGameId)}`;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = game.baseGame;
+
+    baseGame.append(label, link);
+    information.appendChild(baseGame);
+  }
+
+  information.appendChild(title);
+
+  // Expiration
   const expiration = document.createElement('div');
   expiration.className = 'game-expiration';
   expiration.dataset.endDate = game.endDate || '';
 
+  // Game URL validation
   let gameUrl;
 
   try {
@@ -150,6 +202,7 @@ function createGameCard(game) {
 
   content.append(information, expiration);
 
+  // Get game button
   if (gameUrl) {
     const link = document.createElement('a');
 
@@ -175,6 +228,10 @@ function createGameCard(game) {
 
   return card;
 }
+
+// --------------------------------------------------
+// Render games
+// --------------------------------------------------
 
 function renderGames() {
   gamesList.replaceChildren();
@@ -213,6 +270,10 @@ function renderGames() {
 
   gamesList.appendChild(fragment);
 }
+
+// --------------------------------------------------
+// Expiration
+// --------------------------------------------------
 
 function updateGameExpiration(element, endDate) {
   element.replaceChildren();
@@ -280,22 +341,27 @@ function updateAllGameExpirations() {
     return !Number.isNaN(endDate) && endDate > now;
   });
 
-  // Si venció algún juego, actualizamos el estado y renderizamos.
+  // Remove expired games and render again if necessary.
   if (activeGames.length !== currentGames.length) {
     currentGames = activeGames;
     renderGames();
   }
 
-  // Actualizamos las fechas de expiración de las tarjetas restantes.
+  // Update expiration labels.
   document.querySelectorAll('.game-expiration').forEach((element) => {
     updateGameExpiration(element, element.dataset.endDate);
   });
 }
 
+// --------------------------------------------------
+// Load games
+// --------------------------------------------------
+
 async function loadGames() {
   setGamesStatus(
     translate('Loading free games...', 'Cargando juegos gratis...'),
   );
+
   gamesList.replaceChildren();
 
   try {
@@ -326,6 +392,7 @@ async function loadGames() {
         typeof game.source === 'string',
     );
 
+    // Remove already expired games.
     currentGames = currentGames.filter((game) => {
       if (!game.endDate) {
         return true;
@@ -356,6 +423,10 @@ async function loadGames() {
     );
   }
 }
+
+// --------------------------------------------------
+// Initialization
+// --------------------------------------------------
 
 setLanguage();
 loadGames();
