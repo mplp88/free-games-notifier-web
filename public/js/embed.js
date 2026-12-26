@@ -162,6 +162,8 @@ function createGameCard(game) {
   title.className = 'game-title';
   title.textContent = game.title;
 
+  information.appendChild(title);
+
   // Base game reference (DLC only)
   if (game.isDlc && game.baseGame && game.baseGameId) {
     const baseGame = document.createElement('p');
@@ -179,8 +181,6 @@ function createGameCard(game) {
     baseGame.append(label, link);
     information.appendChild(baseGame);
   }
-
-  information.appendChild(title);
 
   // Expiration
   const expiration = document.createElement('div');
