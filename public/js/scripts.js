@@ -160,6 +160,15 @@ function createGameCard(game) {
 
   imageContainer.appendChild(platform);
 
+  if (game.isDlc) {
+    const dlcBadge = document.createElement('span');
+
+    dlcBadge.className = 'game-dlc-badge';
+    dlcBadge.textContent = 'DLC';
+
+    imageContainer.appendChild(dlcBadge);
+  }
+
   const content = document.createElement('div');
   content.className = 'game-content';
 
@@ -175,6 +184,25 @@ function createGameCard(game) {
     getGameDate(game.endDate);
 
   content.append(title, expiration);
+
+  if (game.isDlc && game.baseGame && game.baseGameId) {
+    const baseGame = document.createElement('p');
+    baseGame.className = 'game-base-title';
+
+    const label = document.createElement('span');
+    label.textContent = currentLanguage === 'en' ? 'DLC for: ' : 'DLC para: ';
+
+    const link = document.createElement('a');
+
+    link.href = `https://store.steampowered.com/app/${encodeURIComponent(game.baseGameId)}`;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = game.baseGame;
+
+    baseGame.append(label, link);
+
+    content.insertBefore(baseGame, expiration);
+  }
 
   const actions = document.createElement('div');
   actions.className = 'game-actions';
