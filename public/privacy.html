@@ -9,7 +9,7 @@
 
     <meta
       name="description"
-      content="Privacy Policy for Free Games Notifier, a Telegram bot for free game notifications from Steam and Epic Games."
+      content="Privacy Policy for Free Games Notifier, an independent Telegram and Discord bot for free game notifications from Steam and Epic Games."
     />
 
     <style>
@@ -237,7 +237,7 @@
 
         <h1 id="pageTitle">Privacy Policy</h1>
         <div class="updated" id="lastUpdated">
-          Last updated: November 18, 2026
+          Last updated: December 29, 2026
         </div>
       </header>
 
@@ -246,13 +246,14 @@
         <section>
           <h2>1. Introduction</h2>
           <p>
-            Free Games Notifier is an independent Telegram bot that provides
-            notifications and information about free video games available on
-            platforms such as Steam and Epic Games.
+            Free Games Notifier is an independent service available through
+            Telegram and Discord bots. It provides notifications and information
+            about free video games available on platforms such as Steam and Epic
+            Games.
           </p>
           <p>
             This Privacy Policy explains what information is collected, how it
-            is used, and how it is stored when you interact with the bot.
+            is used, and how it is stored when you interact with our bots.
           </p>
         </section>
 
@@ -260,16 +261,32 @@
           <h2>2. Information We Collect</h2>
           <p>
             Free Games Notifier is designed to operate with minimal user data.
+            The information stored depends on the platform you use.
           </p>
+
+          <p><strong>Telegram:</strong></p>
           <p>
-            We only store your <strong>Telegram User ID</strong>, and only when
-            you explicitly subscribe to notifications using the
+            We store your <strong>Telegram User ID</strong> only when you
+            explicitly subscribe to notifications using the
             <code>/subscribe</code> command.
           </p>
+
+          <p><strong>Discord:</strong></p>
+          <p>
+            We store the
+            <strong>Discord Server ID</strong> (<code>guild_id</code>) and
+            <strong>Channel ID</strong> (<code>channel_id</code>) when someone
+            executes <code>/subscribe</code> in a server channel.
+          </p>
+          <p>
+            Discord subscriptions are associated with the channel where the
+            command was executed, not with the individual user who executed it.
+          </p>
+
           <p>We do not store:</p>
           <ul>
             <li>Your name or display name.</li>
-            <li>Your Telegram username.</li>
+            <li>Your Telegram or Discord username.</li>
             <li>Your phone number.</li>
             <li>Your profile picture.</li>
             <li>Any other personal profile information.</li>
@@ -278,10 +295,13 @@
 
         <section>
           <h2>3. How We Use Your Information</h2>
-          <p>Your Telegram User ID is used exclusively to:</p>
+          <p>The stored information is used exclusively to:</p>
           <ul>
-            <li>Manage your notification subscription.</li>
-            <li>Identify your account when sending free game notifications.</li>
+            <li>Manage notification subscriptions on Telegram and Discord.</li>
+            <li>
+              Identify the Telegram account or Discord channel that should
+              receive free game notifications.
+            </li>
             <li>Prevent duplicate notifications.</li>
           </ul>
           <p>
@@ -293,8 +313,8 @@
         <section>
           <h2>4. Data Collection and Storage</h2>
           <p>
-            You can use the following commands without subscribing or having
-            your information stored:
+            You can use the available information commands without subscribing
+            or having your subscription information stored.
           </p>
           <ul>
             <li>
@@ -306,6 +326,8 @@
               <code>/epic</code> – View free games available on Epic Games.
             </li>
           </ul>
+
+          <p><strong>Telegram:</strong></p>
           <p>
             Your Telegram User ID is stored only when you use
             <code>/subscribe</code>.
@@ -314,11 +336,30 @@
             When you execute <code>/unsubscribe</code>, your ID is removed from
             the active subscriptions table.
           </p>
+
+          <p><strong>Discord:</strong></p>
           <p>
-            For a limited period, your ID may remain in the notification history
-            table until the current notification rotation is completed. This is
-            necessary to prevent duplicate notifications if you subscribe again
-            during the same rotation.
+            The Discord Server ID and Channel ID are stored only when
+            <code>/subscribe</code> is executed in a server channel.
+          </p>
+          <p>
+            When <code>/unsubscribe</code> is executed in that channel, the
+            corresponding subscription is removed from the active subscriptions
+            table.
+          </p>
+          <p>
+            Discord notifications are currently delivered to subscribed server
+            channels. Direct messages to individual Discord users are not
+            currently supported.
+          </p>
+
+          <p><strong>Notification history:</strong></p>
+          <p>
+            After unsubscribing, subscription identifiers may remain in the
+            notification history tables for a limited period, until the current
+            notification rotation is completed. This is necessary to prevent
+            duplicate notifications if a subscription is created again during
+            the same rotation.
           </p>
           <p>
             Once that rotation is completed, the corresponding historical
@@ -338,30 +379,41 @@
             <li>Epic Games</li>
           </ul>
           <p>
-            The bot uses the Telegram Bot API to communicate with users and
-            deliver notifications.
+            The bots use the following APIs to communicate with users and
+            deliver notifications:
           </p>
+          <ul>
+            <li>Telegram Bot API</li>
+            <li>Discord API</li>
+          </ul>
           <p>
-            We do not sell, rent, or share stored Telegram User IDs with Steam,
-            Epic Games, or other third parties.
+            We do not sell, rent, or share stored Telegram User IDs, Discord
+            Server IDs, or Channel IDs with Steam, Epic Games, or other third
+            parties.
           </p>
         </section>
 
         <section>
           <h2>6. Data Retention and Deletion</h2>
           <p>
-            Your Telegram User ID is retained in the active subscriptions table
-            while you remain subscribed.
+            Telegram User IDs are retained in the active subscriptions table
+            while the corresponding Telegram account remains subscribed.
           </p>
           <p>
-            When you unsubscribe, it is removed from that table. Any remaining
-            notification history is retained only until the current rotation is
-            completed, after which it is automatically deleted.
+            Discord Server IDs and Channel IDs are retained in the active
+            subscriptions table while the corresponding channel remains
+            subscribed.
+          </p>
+          <p>
+            When a subscription is canceled, its identifiers are removed from
+            the active subscriptions table. Any remaining notification history
+            is retained only until the current rotation is completed, after
+            which it is automatically deleted.
           </p>
           <p>
             If you wish to request the deletion of any remaining information
-            associated with your Telegram User ID, you can contact the developer
-            directly.
+            associated with your Telegram User ID or Discord subscription, you
+            can contact the developer directly.
           </p>
         </section>
 
@@ -408,8 +460,8 @@
 
         <div class="disclaimer">
           Free Games Notifier is an independent project and is not affiliated
-          with, endorsed by, or officially connected to Telegram, Steam, or Epic
-          Games.
+          with, endorsed by, or officially connected to Telegram, Discord,
+          Steam, or Epic Games.
         </div>
       </article>
 
@@ -418,13 +470,15 @@
         <section>
           <h2>1. Introducción</h2>
           <p>
-            Free Games Notifier es un bot independiente de Telegram que
-            proporciona notificaciones e información sobre videojuegos gratuitos
-            disponibles en plataformas como Steam y Epic Games.
+            Free Games Notifier es un servicio independiente disponible mediante
+            bots de Telegram y Discord. Proporciona notificaciones e información
+            sobre videojuegos gratuitos disponibles en plataformas como Steam y
+            Epic Games.
           </p>
           <p>
             Esta Política de Privacidad explica qué información se recopila,
-            cómo se utiliza y cómo se almacena cuando interactuás con el bot.
+            cómo se utiliza y cómo se almacena cuando interactuás con nuestros
+            bots.
           </p>
         </section>
 
@@ -432,18 +486,34 @@
           <h2>2. Información que recopilamos</h2>
           <p>
             Free Games Notifier está diseñado para funcionar utilizando la menor
-            cantidad posible de datos de los usuarios.
+            cantidad posible de datos de los usuarios. La información almacenada
+            depende de la plataforma que utilices.
+          </p>
+
+          <p><strong>Telegram:</strong></p>
+          <p>
+            Almacenamos tu <strong>Telegram User ID</strong> únicamente cuando
+            te suscribís voluntariamente a las notificaciones mediante el
+            comando <code>/subscribe</code>.
+          </p>
+
+          <p><strong>Discord:</strong></p>
+          <p>
+            Almacenamos el
+            <strong>Discord Server ID</strong> (<code>guild_id</code>) y el
+            <strong>Channel ID</strong>
+            (<code>channel_id</code>) cuando alguien ejecuta
+            <code>/subscribe</code> en un canal de un servidor.
           </p>
           <p>
-            Solamente almacenamos tu
-            <strong>Telegram User ID</strong>, y únicamente cuando te suscribís
-            voluntariamente a las notificaciones mediante el comando
-            <code>/subscribe</code>.
+            Las suscripciones de Discord están asociadas al canal donde se
+            ejecutó el comando, no al usuario individual que lo ejecutó.
           </p>
+
           <p>No almacenamos:</p>
           <ul>
             <li>Tu nombre o nombre de perfil.</li>
-            <li>Tu nombre de usuario de Telegram (@usuario).</li>
+            <li>Tu nombre de usuario de Telegram o Discord.</li>
             <li>Tu número de teléfono.</li>
             <li>Tu foto de perfil.</li>
             <li>Ningún otro dato de tu perfil personal.</li>
@@ -452,12 +522,15 @@
 
         <section>
           <h2>3. Cómo utilizamos tu información</h2>
-          <p>Tu Telegram User ID se utiliza exclusivamente para:</p>
+          <p>La información almacenada se utiliza exclusivamente para:</p>
           <ul>
-            <li>Administrar tu suscripción a las notificaciones.</li>
             <li>
-              Identificar tu cuenta al enviar notificaciones de juegos
-              gratuitos.
+              Administrar las suscripciones a las notificaciones en Telegram y
+              Discord.
+            </li>
+            <li>
+              Identificar la cuenta de Telegram o el canal de Discord que debe
+              recibir las notificaciones de juegos gratuitos.
             </li>
             <li>Evitar el envío de notificaciones duplicadas.</li>
           </ul>
@@ -470,8 +543,8 @@
         <section>
           <h2>4. Recopilación y almacenamiento de datos</h2>
           <p>
-            Podés utilizar los siguientes comandos sin suscribirte ni almacenar
-            información sobre tu usuario:
+            Podés utilizar los comandos de consulta de información disponibles
+            sin suscribirte ni almacenar información de tu suscripción.
           </p>
           <ul>
             <li>
@@ -490,6 +563,8 @@
               Epic Games.
             </li>
           </ul>
+
+          <p><strong>Telegram:</strong></p>
           <p>
             Tu Telegram User ID solamente se almacena cuando utilizás el comando
             <code>/subscribe</code>.
@@ -498,11 +573,30 @@
             Cuando ejecutás <code>/unsubscribe</code>, tu ID se elimina de la
             tabla de suscripciones activas.
           </p>
+
+          <p><strong>Discord:</strong></p>
           <p>
-            Durante un período limitado, tu ID puede permanecer en la tabla del
-            historial de notificaciones hasta que finalice la rotación de
-            notificaciones actual. Esto es necesario para evitar notificaciones
-            duplicadas si volvés a suscribirte durante esa misma rotación.
+            El Discord Server ID y el Channel ID se almacenan únicamente cuando
+            se ejecuta <code>/subscribe</code> en un canal de un servidor.
+          </p>
+          <p>
+            Cuando se ejecuta <code>/unsubscribe</code> en ese canal, la
+            suscripción correspondiente se elimina de la tabla de suscripciones
+            activas.
+          </p>
+          <p>
+            Actualmente, las notificaciones de Discord se envían a los canales
+            suscriptos de los servidores. Todavía no están disponibles los
+            mensajes directos a usuarios individuales de Discord.
+          </p>
+
+          <p><strong>Historial de notificaciones:</strong></p>
+          <p>
+            Después de cancelar una suscripción, sus identificadores pueden
+            permanecer durante un período limitado en las tablas del historial
+            de notificaciones, hasta que finalice la rotación actual. Esto es
+            necesario para evitar notificaciones duplicadas si se crea una nueva
+            suscripción durante esa misma rotación.
           </p>
           <p>
             Una vez finalizada la rotación, los registros históricos
@@ -522,31 +616,43 @@
             <li>Epic Games</li>
           </ul>
           <p>
-            El bot utiliza la API de Telegram (Telegram Bot API) para
-            comunicarse con los usuarios y enviar notificaciones.
+            Los bots utilizan las siguientes API para comunicarse con los
+            usuarios y enviar notificaciones:
           </p>
+          <ul>
+            <li>Telegram Bot API</li>
+            <li>Discord API</li>
+          </ul>
           <p>
-            No vendemos, alquilamos ni compartimos los Telegram User IDs
-            almacenados con Steam, Epic Games ni otros terceros.
+            No vendemos, alquilamos ni compartimos los Telegram User IDs,
+            Discord Server IDs o Channel IDs almacenados con Steam, Epic Games
+            ni otros terceros.
           </p>
         </section>
 
         <section>
           <h2>6. Conservación y eliminación de datos</h2>
           <p>
-            Tu Telegram User ID permanece en la tabla de suscripciones activas
-            mientras estés suscripto.
+            Los Telegram User IDs se conservan en la tabla de suscripciones
+            activas mientras la cuenta de Telegram correspondiente permanezca
+            suscripta.
           </p>
           <p>
-            Cuando cancelás tu suscripción, se elimina de esa tabla. Cualquier
-            registro restante en el historial de notificaciones se conserva
-            únicamente hasta que finalice la rotación actual, momento en el cual
-            se elimina automáticamente.
+            Los Discord Server IDs y Channel IDs se conservan en la tabla de
+            suscripciones activas mientras el canal correspondiente permanezca
+            suscripto.
+          </p>
+          <p>
+            Cuando se cancela una suscripción, sus identificadores se eliminan
+            de la tabla de suscripciones activas. Cualquier registro restante en
+            el historial de notificaciones se conserva únicamente hasta que
+            finalice la rotación actual, momento en el cual se elimina
+            automáticamente.
           </p>
           <p>
             Si deseás solicitar la eliminación de cualquier información restante
-            asociada a tu Telegram User ID, podés comunicarte directamente con
-            el desarrollador.
+            asociada a tu Telegram User ID o a tu suscripción de Discord, podés
+            comunicarte directamente con el desarrollador.
           </p>
         </section>
 
@@ -595,7 +701,8 @@
 
         <div class="disclaimer">
           Free Games Notifier es un proyecto independiente y no está afiliado,
-          respaldado ni vinculado oficialmente con Telegram, Steam o Epic Games.
+          respaldado ni vinculado oficialmente con Telegram, Discord, Steam o
+          Epic Games.
         </div>
       </article>
 
@@ -642,8 +749,8 @@
           : 'Privacy Policy';
 
         updated.textContent = isSpanish
-          ? 'Última actualización: 20 de noviembre de 2026'
-          : 'Last updated: November 20, 2026';
+          ? 'Última actualización: 29 de diciembre de 2026'
+          : 'Last updated: December 29, 2026';
       }
     </script>
   </body>
