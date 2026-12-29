@@ -157,14 +157,14 @@ body {
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
+  gap: 6px;
   min-width: 0;
-  padding: 12px;
+  padding: 8px;
 }
 
 .game-title {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
@@ -189,7 +189,7 @@ body {
   align-items: center;
   gap: 5px;
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   line-height: 1.4;
 }
 
@@ -202,11 +202,11 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 7px 11px;
+  padding: 6px 9px;
   border-radius: 7px;
   background: var(--primary);
   color: #111827;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-decoration: none;
   transition: filter 0.2s;
@@ -241,7 +241,7 @@ body {
 }
 
 .widget-footer {
-  padding: 12px 16px;
+  padding: 8px 12px;
   border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: 0.72rem;
@@ -310,4 +310,8 @@ body {
 .game-base-title a:hover {
   color: #c4b5fd;
   text-decoration: underline;
+}
+
+.games-status:empty {
+  display: none;
 }
