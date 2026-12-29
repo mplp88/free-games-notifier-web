@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#080d1c" />
 
-    <title>Free Games Notifier | Free Steam & Epic Games</title>
+    <!-- Primary SEO -->
+    <title>Free PC Games Notifier | Steam & Epic Games</title>
 
     <meta
       name="description"
-      content="Discover free games on Steam and Epic Games. Get alerts on Discord or Telegram and claim limited-time PC game offers before they expire."
+      content="Get notified about free PC games on Steam and Epic Games. Follow limited-time offers, discover new games, and claim them before they expire."
     />
 
     <meta name="robots" content="index, follow" />
@@ -19,6 +20,7 @@
       href="https://free-games-notifier.martinponce.com.ar/"
     />
 
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta
       property="og:url"
@@ -26,40 +28,64 @@
     />
     <meta
       property="og:title"
-      content="Free Games Notifier | Free Steam & Epic Games"
+      content="Free PC Games Notifier | Steam & Epic Games"
     />
     <meta
       property="og:description"
-      content="Discover free games on Steam and Epic Games. Get notified on Discord or Telegram before limited-time offers expire."
+      content="Discover free PC games on Steam and Epic Games. Get notified on Discord or Telegram and claim limited-time offers before they expire."
     />
     <meta property="og:site_name" content="Free Games Notifier" />
     <meta property="og:locale" content="en_US" />
 
+    <!-- Open Graph Image -->
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="640" />
+    <meta property="og:image:height" content="360" />
+    <meta property="og:image:type" content="image/png" />
+    <meta
+      property="og:image:alt"
+      content="Free Games Notifier - Never miss a free game on Steam and Epic Games"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Free Games Notifier - Never miss a free game on Steam and Epic Games"
+    />
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary" />
     <meta
       name="twitter:title"
-      content="Free Games Notifier | Free Steam & Epic Games"
+      content="Free PC Games Notifier | Steam & Epic Games"
     />
     <meta
       name="twitter:description"
-      content="Discover free games on Steam and Epic Games. Get notified before limited-time offers expire."
+      content="Discover free PC games on Steam and Epic Games. Get notified before limited-time offers expire."
     />
 
+    <!-- Icons -->
     <link rel="icon" type="image/png" href="/logo.png" />
+
+    <!-- Styles -->
     <link rel="stylesheet" href="/css/styles.css" />
 
+    <!-- Font Awesome -->
     <script
       src="https://kit.fontawesome.com/17ae34bd66.js"
       crossorigin="anonymous"
     ></script>
 
+    <!-- Structured Data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "Free Games Notifier",
         "url": "https://free-games-notifier.martinponce.com.ar/",
-        "description": "Discover free games on Steam and Epic Games. Get alerts on Discord or Telegram and claim limited-time PC game offers before they expire.",
+        "description": "Get notified about free PC games on Steam and Epic Games. Discover limited-time offers and claim games before they expire.",
         "inLanguage": "en"
       }
     </script>
@@ -84,6 +110,12 @@
           <a href="#how-it-works" data-en="How it works" data-es="Cómo funciona"
             >How it works</a
           >
+          <a href="#help" data-en="Help & Commands" data-es="Ayuda y comandos">
+            Help & Commands
+          </a>
+          <a href="#donations" data-en="Donations" data-es="Donaciones">
+            Donations
+          </a>
         </nav>
 
         <button
@@ -140,6 +172,18 @@
             Free Games Notifier keep you up to date, so you can focus on
             playing.
           </p>
+
+          <div class="subscription-notice" role="note">
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+            <p
+              data-en="Important: Notifications are not enabled automatically. Adding the bot or opening the Telegram chat does not subscribe you. Run /subscribe to activate notifications."
+              data-es="Importante: las notificaciones no se activan automáticamente. Agregar el bot o abrir el chat de Telegram no te suscribe. Ejecutá /subscribe para activar las notificaciones."
+            >
+              Important: Notifications are not enabled automatically. Adding the
+              bot or opening the Telegram chat does not subscribe you. Run
+              /subscribe to activate notifications.
+            </p>
+          </div>
 
           <div class="hero-actions">
             <!-- Replace these URLs with your actual bot links -->
@@ -327,35 +371,46 @@
 
           <div class="steps-grid">
             <article class="step-card">
-              <div class="step-number">1</div>
+              <div class="step-number">
+                <i class="fa-brands fa-discord" aria-hidden="true"></i>
+              </div>
 
-              <h3 data-en="Add the bot" data-es="Agregá el bot">Add the bot</h3>
+              <h3 data-en="Set up Discord" data-es="Configurá Discord">
+                Set up Discord
+              </h3>
 
               <p
-                data-en="Invite Free Games Notifier to your Discord server or start a conversation on Telegram."
-                data-es="Invitá a Free Games Notifier a tu servidor de Discord o iniciá una conversación en Telegram."
+                data-en="Add the bot to your server, then run /subscribe in the channel where you want to receive notifications. The bot will use that channel for future alerts."
+                data-es="Agregá el bot a tu servidor y después ejecutá /subscribe en el canal donde quieras recibir las notificaciones. El bot usará ese canal para los próximos avisos."
               >
-                Invite Free Games Notifier to your Discord server or start a
-                conversation on Telegram.
+                Add the bot to your server, then run /subscribe in the channel
+                where you want to receive notifications. The bot will use that
+                channel for future alerts.
               </p>
             </article>
 
             <article class="step-card">
-              <div class="step-number">2</div>
+              <div class="step-number">
+                <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+              </div>
 
-              <h3 data-en="Subscribe" data-es="Suscribite">Subscribe</h3>
+              <h3 data-en="Set up Telegram" data-es="Configurá Telegram">
+                Set up Telegram
+              </h3>
 
               <p
-                data-en="Enable notifications to receive updates when new free games become available."
-                data-es="Activá las notificaciones para enterarte cuando haya nuevos juegos gratuitos."
+                data-en="Open the bot and send /start. Then use /subscribe to start receiving free game notifications in your Telegram chat."
+                data-es="Abrí el bot y enviá /start. Después usá /subscribe para empezar a recibir notificaciones de juegos gratuitos en tu chat de Telegram."
               >
-                Enable notifications to receive updates when new free games
-                become available.
+                Open the bot and send /start. Then use /subscribe to start
+                receiving free game notifications in your Telegram chat.
               </p>
             </article>
 
             <article class="step-card">
-              <div class="step-number">3</div>
+              <div class="step-number">
+                <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+              </div>
 
               <h3 data-en="Claim your games" data-es="Reclamá tus juegos">
                 Claim your games
@@ -370,6 +425,372 @@
               </p>
             </article>
           </div>
+        </div>
+      </section>
+
+      <!-- Help & Commands -->
+      <section id="help" class="help-section">
+        <div class="container">
+          <div class="section-heading">
+            <span
+              class="section-eyebrow"
+              data-en="Need some help?"
+              data-es="¿Necesitás ayuda?"
+            >
+              Need some help?
+            </span>
+
+            <h2 data-en="Help & Commands" data-es="Ayuda y comandos">
+              Help & Commands
+            </h2>
+
+            <p
+              data-en="Everything you need to manage your notifications and discover free games."
+              data-es="Todo lo que necesitás para administrar tus notificaciones y descubrir juegos gratis."
+            >
+              Everything you need to manage your notifications and discover free
+              games.
+            </p>
+          </div>
+
+          <div class="commands-grid">
+            <!-- Discord -->
+            <article class="command-card">
+              <div class="command-card-header">
+                <div class="command-icon discord-icon">
+                  <i class="fa-brands fa-discord" aria-hidden="true"></i>
+                </div>
+
+                <div>
+                  <h3>Discord</h3>
+                  <p
+                    data-en="Available bot commands"
+                    data-es="Comandos disponibles"
+                  >
+                    Available bot commands
+                  </p>
+                </div>
+              </div>
+
+              <div class="command-list">
+                <div class="command-item">
+                  <code>/help</code>
+                  <span
+                    data-en="Displays the list of available commands and instructions."
+                    data-es="Muestra la lista de comandos disponibles e instrucciones."
+                  >
+                    Displays the list of available commands and instructions.
+                  </span>
+                </div>
+
+                <div class="command-item">
+                  <code>/subscribe</code>
+                  <span
+                    data-en="Subscribes this channel to free game notifications."
+                    data-es="Suscribe este canal a las notificaciones de juegos gratis."
+                  >
+                    Subscribes this channel to free game notifications.
+                  </span>
+                </div>
+
+                <div class="command-item">
+                  <code>/unsubscribe</code>
+                  <span
+                    data-en="Stops notifications in this channel."
+                    data-es="Deja de recibir notificaciones en este canal."
+                  >
+                    Stops notifications in this channel.
+                  </span>
+                </div>
+
+                <div class="command-item">
+                  <code>/donate</code>
+                  <span
+                    data-en="Shows ways to support the project."
+                    data-es="Muestra cómo colaborar con el proyecto."
+                  >
+                    Shows ways to support the project.
+                  </span>
+                </div>
+              </div>
+
+              <p
+                class="command-card-note"
+                data-en="Run /subscribe in the server channel where you want to receive notifications."
+                data-es="Ejecutá /subscribe en el canal del servidor donde quieras recibir las notificaciones."
+              >
+                Run /subscribe in the server channel where you want to receive
+                notifications.
+              </p>
+            </article>
+
+            <!-- Telegram -->
+            <article class="command-card">
+              <div class="command-card-header">
+                <div class="command-icon telegram-icon">
+                  <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+                </div>
+
+                <div>
+                  <h3>Telegram</h3>
+                  <p
+                    data-en="Available bot commands"
+                    data-es="Comandos disponibles"
+                  >
+                    Available bot commands
+                  </p>
+                </div>
+              </div>
+
+              <div class="command-list">
+                <div class="command-item">
+                  <code>/start</code>
+                  <span
+                    data-en="Starts the bot and displays the welcome message."
+                    data-es="Inicia el bot y muestra el mensaje de bienvenida."
+                  >
+                    Starts the bot and displays the welcome message.
+                  </span>
+                </div>
+
+                <div class="command-item">
+                  <code>/help</code>
+                  <span
+                    data-en="Displays the list of available commands and instructions."
+                    data-es="Muestra la lista de comandos disponibles e instrucciones."
+                  >
+                    Displays the list of available commands and instructions.
+                  </span>
+                </div>
+
+                <div class="command-item">
+                  <code>/subscribe</code>
+                  <span
+                    data-en="Subscribes you to automatic free game notifications."
+                    data-es="Te suscribe a las notificaciones automáticas de juegos gratis."
+                  >
+                    Subscribes you to automatic free game notifications.
+                  </span>
+                </div>
+
+                <div class="command-item">
+                  <code>/unsubscribe</code>
+                  <span
+                    data-en="Stops sending you notifications."
+                    data-es="Deja de enviarte notificaciones."
+                  >
+                    Stops sending you notifications.
+                  </span>
+                </div>
+
+                <div class="command-item">
+                  <code>/donate</code>
+                  <span
+                    data-en="Shows ways to support the project."
+                    data-es="Muestra cómo colaborar con el proyecto."
+                  >
+                    Shows ways to support the project.
+                  </span>
+                </div>
+              </div>
+
+              <p
+                class="command-card-note"
+                data-en="Use /start first, then /subscribe to activate notifications."
+                data-es="Primero usá /start y después /subscribe para activar las notificaciones."
+              >
+                Use /start first, then /subscribe to activate notifications.
+              </p>
+            </article>
+          </div>
+
+          <!-- FAQ -->
+          <div class="faq-container">
+            <h3
+              class="faq-title"
+              data-en="Frequently Asked Questions"
+              data-es="Preguntas frecuentes"
+            >
+              Frequently Asked Questions
+            </h3>
+
+            <article class="faq-item">
+              <h4
+                data-en="Do I receive notifications automatically?"
+                data-es="¿Recibo notificaciones automáticamente?"
+              >
+                Do I receive notifications automatically?
+              </h4>
+
+              <p
+                data-en="No. Adding the Discord bot to your server or opening the Telegram chat does not subscribe you automatically. You must run /subscribe to activate notifications."
+                data-es="No. Agregar el bot de Discord a tu servidor o abrir el chat de Telegram no te suscribe automáticamente. Tenés que ejecutar /subscribe para activar las notificaciones."
+              >
+                No. Adding the Discord bot to your server or opening the
+                Telegram chat does not subscribe you automatically. You must run
+                /subscribe to activate notifications.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h4
+                data-en="Where will I receive Discord notifications?"
+                data-es="¿Dónde voy a recibir las notificaciones de Discord?"
+              >
+                Where will I receive Discord notifications?
+              </h4>
+
+              <p
+                data-en="Notifications are sent to the server channel where you execute /subscribe. You can choose a different channel by subscribing from that channel."
+                data-es="Las notificaciones se envían al canal del servidor donde ejecutás /subscribe. Podés elegir otro canal ejecutando el comando desde ese canal."
+              >
+                Notifications are sent to the server channel where you execute
+                /subscribe. You can choose a different channel by subscribing
+                from that channel.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h4
+                data-en="Can I receive notifications through Discord direct messages?"
+                data-es="¿Puedo recibir notificaciones por mensaje directo de Discord?"
+              >
+                Can I receive notifications through Discord direct messages?
+              </h4>
+
+              <p
+                data-en="Not yet. Currently, Discord notifications are only available through server channels. Direct message support is planned for a future update."
+                data-es="Todavía no. Actualmente, las notificaciones de Discord solo están disponibles en canales de servidores. El soporte para mensajes directos está previsto para una futura actualización."
+              >
+                Not yet. Currently, Discord notifications are only available
+                through server channels. Direct message support is planned for a
+                future update.
+              </p>
+            </article>
+
+            <article class="faq-item">
+              <h4
+                data-en="Is /start enough to subscribe on Telegram?"
+                data-es="¿Alcanza con ejecutar /start para suscribirme en Telegram?"
+              >
+                Is /start enough to subscribe on Telegram?
+              </h4>
+
+              <p
+                data-en="No. The /start command initializes the bot and displays the welcome message. You must also run /subscribe to receive automatic notifications."
+                data-es="No. El comando /start inicia el bot y muestra el mensaje de bienvenida. También tenés que ejecutar /subscribe para recibir notificaciones automáticas."
+              >
+                No. The /start command initializes the bot and displays the
+                welcome message. You must also run /subscribe to receive
+                automatic notifications.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Donations -->
+      <section id="donations" class="donations-section">
+        <div class="container">
+          <div class="section-heading">
+            <span
+              class="section-label"
+              data-en="Support the project"
+              data-es="Apoyá el proyecto"
+            >
+              Support the project
+            </span>
+
+            <h2
+              data-en="Enjoying Free Games Notifier?"
+              data-es="¿Te gusta Free Games Notifier?"
+            >
+              Enjoying Free Games Notifier?
+            </h2>
+
+            <p
+              data-en="Free Games Notifier is a project built to help gamers discover and claim free games. If you find it useful, consider supporting its development and helping it grow."
+              data-es="Free Games Notifier es un proyecto creado para ayudar a los jugadores a descubrir y reclamar juegos gratis. Si te resulta útil, podés colaborar con su desarrollo y ayudarlo a crecer."
+            >
+              Free Games Notifier is a project built to help gamers discover and
+              claim free games. If you find it useful, consider supporting its
+              development and helping it grow.
+            </p>
+          </div>
+
+          <div class="donations-grid">
+            <!-- Cafecito -->
+            <article class="donation-card">
+              <div class="donation-icon cafecito-icon">
+                <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+              </div>
+
+              <h3>Cafecito</h3>
+
+              <p
+                data-en="Support the project with a coffee from Argentina."
+                data-es="Invitame un cafecito y ayudame a seguir mejorando el proyecto."
+              >
+                Support the project with a coffee from Argentina.
+              </p>
+
+              <a
+                class="button button-primary donation-button"
+                href="https://cafecito.app/tehpon"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-en="Buy me a coffee" data-es="Invitame un cafecito">
+                  Buy me a coffee
+                </span>
+                <i
+                  class="fa-solid fa-arrow-up-right-from-square"
+                  aria-hidden="true"
+                ></i>
+              </a>
+            </article>
+
+            <!-- PayPal -->
+            <article class="donation-card">
+              <div class="donation-icon paypal-icon">
+                <i class="fa-brands fa-paypal" aria-hidden="true"></i>
+              </div>
+
+              <h3>PayPal</h3>
+
+              <p
+                data-en="Prefer PayPal? You can also support the project from anywhere in the world."
+                data-es="¿Preferís PayPal? También podés colaborar desde cualquier parte del mundo."
+              >
+                Prefer PayPal? You can also support the project from anywhere in
+                the world.
+              </p>
+
+              <a
+                class="button button-secondary donation-button"
+                href="https://paypal.me/tehpon"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-en="Donate with PayPal" data-es="Donar con PayPal">
+                  Donate with PayPal
+                </span>
+                <i
+                  class="fa-solid fa-arrow-up-right-from-square"
+                  aria-hidden="true"
+                ></i>
+              </a>
+            </article>
+          </div>
+
+          <p
+            class="donations-thank-you"
+            data-en="Every contribution, no matter how small, is greatly appreciated. Thank you for your support!"
+            data-es="Cada aporte, por pequeño que sea, es muy valioso. ¡Muchas gracias por tu apoyo!"
+          >
+            Every contribution, no matter how small, is greatly appreciated.
+            Thank you for your support!
+          </p>
         </div>
       </section>
 
@@ -494,35 +915,157 @@
     </main>
 
     <!-- Footer -->
-    <footer>
-      <div class="container footer-content">
-        <div class="footer-brand">
-          © <span id="current-year"></span> Free Games Notifier.
-          <span
-            data-en="All rights reserved."
-            data-es="Todos los derechos reservados."
-            >All rights reserved.</span
-          >
+    <footer class="main-footer">
+      <div class="container">
+        <div class="footer-main">
+          <!-- Brand -->
+          <div class="footer-about">
+            <a href="/" class="footer-logo">Free Games Notifier</a>
+
+            <p
+              data-en="Never miss a free game on Steam or Epic Games. Get notified and claim it before the offer expires."
+              data-es="No te pierdas ningún juego gratis de Steam o Epic Games. Recibí notificaciones y reclamalo antes de que termine la oferta."
+            >
+              Never miss a free game on Steam or Epic Games. Get notified and
+              claim it before the offer expires.
+            </p>
+          </div>
+
+          <!-- Project -->
+          <div class="footer-column">
+            <h3 data-en="Explore" data-es="Explorar">Explore</h3>
+
+            <a href="#games" data-en="Free Games" data-es="Juegos gratis">
+              Free Games
+            </a>
+            <a href="#platforms" data-en="Platforms" data-es="Plataformas">
+              Platforms
+            </a>
+            <a
+              href="#how-it-works"
+              data-en="How it works"
+              data-es="Cómo funciona"
+            >
+              How it works
+            </a>
+            <a
+              href="#help"
+              data-en="Help & Commands"
+              data-es="Ayuda y comandos"
+            >
+              Help & Commands
+            </a>
+            <a href="#donations" data-en="Donations" data-es="Donaciones">
+              Donations
+            </a>
+          </div>
+
+          <!-- Community -->
+          <div class="footer-column">
+            <h3 data-en="Community & Contact" data-es="Comunidad y contacto">
+              Community & Contact
+            </h3>
+
+            <a
+              href="https://t.me/tehpon"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-en="Contact me on Telegram"
+              data-es="Contactame por Telegram"
+            >
+              Contact me on Telegram
+            </a>
+
+            <a
+              href="https://discord.gg/zkF92cNfTa"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-en="Join my Discord server"
+              data-es="Unite a mi servidor de Discord"
+            >
+              Join my Discord server
+            </a>
+          </div>
+
+          <!-- TehPon -->
+          <div class="footer-column">
+            <h3 data-en="Find me online" data-es="También estoy en">
+              Find me online
+            </h3>
+
+            <a
+              href="https://tehpon.martinponce.com.ar"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-en="TehPon - Streamer"
+              data-es="TehPon - Streamer"
+            >
+              TehPon - Streamer
+            </a>
+
+            <a
+              href="https://www.youtube.com/@tehpon"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              YouTube
+            </a>
+
+            <a
+              href="https://www.instagram.com/tehpontv"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram
+            </a>
+
+            <a
+              href="https://www.tiktok.com/@tehpontv"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              TikTok
+            </a>
+          </div>
         </div>
 
-        <div class="footer-links">
-          <a
-            href="/privacy"
-            data-en="Privacy Policy"
-            data-es="Política de privacidad"
-          >
-            Privacy Policy
-          </a>
+        <!-- Bottom -->
+        <div class="footer-bottom">
+          <div class="footer-copyright">
+            © <span id="current-year"></span> Free Games Notifier.
+            <span
+              data-en="All rights reserved."
+              data-es="Todos los derechos reservados."
+            >
+              All rights reserved.
+            </span>
+          </div>
 
-          <a
-            href="https://t.me/tehpon"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-en="Contact"
-            data-es="Contacto"
-          >
-            Contact
-          </a>
+          <div class="footer-bottom-links">
+            <a
+              href="/privacy"
+              data-en="Privacy Policy"
+              data-es="Política de privacidad"
+            >
+              Privacy Policy
+            </a>
+
+            <span class="footer-divider">·</span>
+
+            <span>
+              <span data-en="Developed by" data-es="Desarrollado por">
+                Developed by
+              </span>
+              <a
+                href="https://tehpon.martinponce.com.ar"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-developer"
+              >
+                TehPon
+              </a>
+            </span>
+          </div>
         </div>
       </div>
     </footer>
